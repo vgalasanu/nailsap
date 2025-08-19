@@ -46,10 +46,10 @@ class NotificationMethod(str, Enum):
 # Helper functions
 def prepare_for_mongo(data):
     """Convert Python date/time objects to ISO strings for MongoDB storage"""
-    if isinstance(data.get('date'), date):
-        data['date'] = data['date'].isoformat()
-    if isinstance(data.get('time'), time):
-        data['time'] = data['time'].strftime('%H:%M:%S')
+    if isinstance(data.get('appointment_date'), date):
+        data['appointment_date'] = data['appointment_date'].isoformat()
+    if isinstance(data.get('appointment_time'), time):
+        data['appointment_time'] = data['appointment_time'].strftime('%H:%M:%S')
     if isinstance(data.get('created_at'), datetime):
         data['created_at'] = data['created_at'].isoformat()
     return data
